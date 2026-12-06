@@ -1,10 +1,14 @@
 const r = require("raylib");
+const game = require("./game");
 
 const setup = () => {
     const world = {
         secretNumber: Math.ceil(Math.random() * 100),
         input: "",
         guess: "",
+        attempts: 0,
+        gameOver: false,
+        userGuessed: "",
     };
     console.log(world.secretNumber);
 
@@ -19,42 +23,23 @@ const draw = (world) => {
     r.BeginDrawing();
     r.ClearBackground(r.DARKGRAY);
 
-    let pressed = r.GetCharPressed();
-
-    while (pressed != 0) {
-        world.input += String.fromCharCode(pressed);
-        pressed = r.GetCharPressed();
-        console.log(world.input);
-    }
-
-    if (r.IsKeyPressed(r.KEY_BACKSPACE)) {
-        world.input = world.input.slice(0, world.input.length - 1);
-        console.log(world.input);
-    }
-
-    if (r.IsKeyPressed(r.KEY_ENTER)) {
-        world.guess = Number(world.input);
-        world.input = "";
-        console.log(world.guess);
-        if (world.guess) {
-            if (world.guess > world.secretNumber) {
-                console.log("Number is lower than you guess");
-            } else if (world.guess < world.secretNumber) {
-                console.log("Number is higher than you guess");
-            } else {
-                console.log("Yayyy you guessed it!");
-            }
-        } else {
-            console.log("Enter a number");
-        }
-        world.guess = "";
-    }
+    r.DrawText(
+        "Guess the number",
+        r.GetScreenWidth() / 2 - 220,
+        50,
+        50,
+        r.WHITE,
+    );
+    r.DrawRectangle(90, 140, 420, 60, r.LIGHTGRAY);
+    r.DrawRectangleLines(90, 140, 420, 60, r.WHITE);
+    r.DrawText(`${world.input}`, 100, 150, 40, r.BLACK);
+    r.DrawText(`${world.userGuessed}`, 50, 220, 30, r.WHITE);
 
     r.EndDrawing();
 };
 
 const update = (world) => {
-    //nothing
+    game.process(world);
 };
 
 const loop = (world) => {
