@@ -10,7 +10,7 @@ const setup = () => {
         gameOver: false,
         userGuessed: "",
     };
-    console.log(world.secretNumber);
+    // console.log(world.secretNumber);
 
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(600, 400, "Guess the number");
