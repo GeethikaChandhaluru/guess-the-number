@@ -19,10 +19,11 @@ const draw = (world) => {
     r.BeginDrawing();
     r.ClearBackground(r.DARKGRAY);
 
-    const pressed = r.GetCharPressed();
+    let pressed = r.GetCharPressed();
 
-    if (pressed != 0) {
+    while (pressed != 0) {
         world.input += String.fromCharCode(pressed);
+        pressed = r.GetCharPressed();
         console.log(world.input);
     }
 
