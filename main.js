@@ -23,17 +23,23 @@ const draw = (world) => {
         world.guess += String.fromCharCode(pressed);
     }
     if (r.IsKeyPressed(r.KEY_BACKSPACE)) {
-        world.guess = world.guess.slice(0, world.guess.length - 1);
+        world.guess = world.guess.toString().slice(0, world.guess.length - 1);
     }
+    world.guess = Number(world.guess);
     if (r.IsKeyPressed(r.KEY_ENTER)) {
         console.log(world.guess);
-        if (world.guess == world.secretNumber) {
-            console.log("Yayyyy");
-            world.guess = "";
+        if (world.guess) {
+            if (world.guess > world.secretNumber) {
+                console.log("Number is lower than you guess");
+            } else if (world.guess < world.secretNumber) {
+                console.log("Number is higher than you guess");
+            } else {
+                console.log("Yayyy you guessed it!");
+            }
         } else {
-            console.log("Nope");
-            world.guess = "";
+            console.log("Enter number");
         }
+        world.guess = "";
     }
 
     r.EndDrawing();
