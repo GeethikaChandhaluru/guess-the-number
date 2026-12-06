@@ -3,6 +3,7 @@ const r = require("raylib");
 const setup = () => {
     const world = {
         secretNumber: Math.ceil(Math.random() * 100),
+        input: "",
         guess: "",
     };
     console.log(world.secretNumber);
@@ -19,14 +20,20 @@ const draw = (world) => {
     r.ClearBackground(r.DARKGRAY);
 
     const pressed = r.GetCharPressed();
+
     if (pressed != 0) {
-        world.guess += String.fromCharCode(pressed);
+        world.input += String.fromCharCode(pressed);
+        console.log(world.input);
     }
+
     if (r.IsKeyPressed(r.KEY_BACKSPACE)) {
-        world.guess = world.guess.toString().slice(0, world.guess.length - 1);
+        world.input = world.input.slice(0, world.input.length - 1);
+        console.log(world.input);
     }
-    world.guess = Number(world.guess);
+
     if (r.IsKeyPressed(r.KEY_ENTER)) {
+        world.guess = Number(world.input);
+        world.input = "";
         console.log(world.guess);
         if (world.guess) {
             if (world.guess > world.secretNumber) {
@@ -37,7 +44,7 @@ const draw = (world) => {
                 console.log("Yayyy you guessed it!");
             }
         } else {
-            console.log("Enter number");
+            console.log("Enter a number");
         }
         world.guess = "";
     }
