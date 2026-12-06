@@ -17,6 +17,7 @@ const setup = () => {
 const draw = (world) => {
     r.BeginDrawing();
     r.ClearBackground(r.DARKGRAY);
+
     const pressed = r.GetCharPressed();
     if (pressed != 0) {
         world.guess += String.fromCharCode(pressed);
@@ -34,6 +35,7 @@ const draw = (world) => {
             world.guess = "";
         }
     }
+
     r.EndDrawing();
 };
 
