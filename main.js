@@ -23,6 +23,14 @@ const draw = (world) => {
     r.BeginDrawing();
     r.ClearBackground(r.DARKGRAY);
 
+    const img = r.LoadImage("./congrats.png");
+    r.ImageResize(img, 100, 100);
+    const texture = r.LoadTextureFromImage(img);
+
+    if (world.gameOver) {
+        r.DrawTexture(texture, 250, 260, r.WHITE);
+    }
+
     r.DrawText(
         "Guess the number",
         r.GetScreenWidth() / 2 - 220,
@@ -30,6 +38,8 @@ const draw = (world) => {
         50,
         r.WHITE,
     );
+
+    r.DrawText("Enter a number between 1 and 100", 110, 120, 20, r.BLACK);
     r.DrawRectangle(90, 140, 420, 60, r.LIGHTGRAY);
     r.DrawRectangleLines(90, 140, 420, 60, r.WHITE);
     r.DrawText(`${world.input}`, 100, 150, 40, r.BLACK);
